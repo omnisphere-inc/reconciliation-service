@@ -10,7 +10,7 @@ public class PaymentgatewayClient {
 
     public String fetchPaymentgateway(String id) {
         return client.get()
-                .uri("/paymentgateway/" + id)
+                .uri("/v2/paymentgateway/" + id)
                 .retrieve()
                 .bodyToMono(String.class)
                 .block();
