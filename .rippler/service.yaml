@@ -1,0 +1,5 @@
+service: reconciliation-service
+organization: omnisphere-inc
+version: 1.0.0
+dependencies:
+  - payment-gateway
