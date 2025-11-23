@@ -3,7 +3,7 @@ package com.omnisphere.reconciliation.controller;
 import org.springframework.web.bind.annotation.*;
 import com.omnisphere.reconciliation.client.PaymentgatewayClient;
 @RestController
-@RequestMapping("/reconciliation")
+@RequestMapping("/v2")
 public class ReconciliationController {
     private final PaymentgatewayClient paymentgatewayClient;
     public ReconciliationController(PaymentgatewayClient paymentgatewayClient) {
@@ -12,6 +12,6 @@ public class ReconciliationController {
 
     @GetMapping("/{id}")
     public String getReconciliation(@PathVariable String id) {
-        String paymentgatewayData = paymentgatewayClient.fetchPaymentgateway(id);        return "reconciliation-service data for ID: " + id;
+        String paymentgatewayData = paymentgatewayClient.fetchPaymentgateway(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
